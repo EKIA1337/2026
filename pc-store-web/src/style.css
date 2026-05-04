@@ -1,0 +1,297 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #1a56db;
+  --primary-light: rgba(59, 130, 246, 0.15);
+  --primary-dark: #1240a8;
+  --accent: #f43f5e;
+  --bg: #0c1222;
+  --surface: rgba(15, 23, 42, 0.75);
+  --surface-solid: #111827;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: rgba(148, 163, 184, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ========== Glassmorphism base ========== */
+.glass {
+  background: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+  border: 1px solid rgba(148, 163, 184, 0.08) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.03) !important;
+}
+
+/* Dark theme overrides for Element Plus */
+.el-card {
+  background: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2) !important;
+  border: 1px solid rgba(148, 163, 184, 0.08) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.03) !important;
+  color: var(--text-primary) !important;
+}
+.el-table {
+  background: transparent !important;
+  --el-table-bg-color: transparent !important;
+  --el-table-tr-bg-color: transparent !important;
+  --el-table-header-bg-color: rgba(15,23,42,0.5) !important;
+  --el-table-border-color: var(--border) !important;
+  --el-table-text-color: var(--text-primary) !important;
+  --el-table-header-text-color: var(--text-secondary) !important;
+  --el-table-row-hover-bg-color: rgba(59,130,246,0.06) !important;
+}
+.el-input__wrapper {
+  background: rgba(15,23,42,0.4) !important;
+  backdrop-filter: blur(12px) !important;
+  box-shadow: 0 0 0 1px rgba(148,163,184,0.1) inset !important;
+}
+.el-input__inner {
+  color: var(--text-primary) !important;
+}
+.el-input__inner::placeholder {
+  color: var(--text-muted) !important;
+}
+.el-dialog {
+  background: var(--surface-solid) !important;
+  border: 1px solid var(--border) !important;
+}
+.el-dialog__title {
+  color: var(--text-primary) !important;
+}
+.el-form-item__label {
+  color: var(--text-secondary) !important;
+}
+.el-descriptions {
+  --el-descriptions-table-border: var(--border) !important;
+}
+.el-empty__description p {
+  color: var(--text-muted) !important;
+}
+.el-tag--info {
+  background: rgba(59,130,246,0.1) !important;
+  border-color: rgba(59,130,246,0.2) !important;
+  color: #60a5fa !important;
+}
+.el-radio-button__inner {
+  background: var(--surface-solid) !important;
+  border-color: var(--border) !important;
+  color: var(--text-secondary) !important;
+}
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+}
+.el-pagination {
+  --el-pagination-bg-color: transparent !important;
+  --el-pagination-text-color: var(--text-secondary) !important;
+}
+
+/* Background is handled by ParticleBackground.vue Canvas component */
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.el-button--primary {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.el-button--primary:hover {
+  background: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+}
+.el-button--danger {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+/* Default/plain buttons */
+.el-button--default,
+.el-button--default.is-plain {
+  background: rgba(30, 41, 59, 0.8) !important;
+  border-color: var(--border) !important;
+  color: var(--text-secondary) !important;
+}
+.el-button--default:hover,
+.el-button--default.is-plain:hover {
+  background: rgba(51, 65, 85, 0.8) !important;
+  border-color: rgba(148,163,184,0.25) !important;
+  color: var(--text-primary) !important;
+}
+.el-button--primary.is-plain {
+  background: rgba(26, 86, 219, 0.15) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  color: #60a5fa !important;
+}
+.el-button--primary.is-plain:hover {
+  background: rgba(26, 86, 219, 0.25) !important;
+  color: #93bbfd !important;
+}
+.el-button.is-circle {
+  background: rgba(30, 41, 59, 0.8) !important;
+  border-color: var(--border) !important;
+  color: var(--text-secondary) !important;
+}
+.el-button.is-circle:hover {
+  background: rgba(59, 130, 246, 0.15) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  color: #60a5fa !important;
+}
+.el-button--text, .el-button.is-text {
+  color: var(--text-secondary) !important;
+}
+.el-button--text:hover, .el-button.is-text:hover {
+  color: #60a5fa !important;
+  background: rgba(59,130,246,0.08) !important;
+}
+.el-button--warning {
+  background: rgba(245, 158, 11, 0.15) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  color: #fbbf24 !important;
+}
+.el-button--success {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+  color: #34d399 !important;
+}
+
+/* Tags */
+.el-tag {
+  border-color: transparent !important;
+}
+.el-tag--success {
+  background: rgba(16,185,129,0.12) !important;
+  color: #34d399 !important;
+}
+.el-tag--warning {
+  background: rgba(245,158,11,0.12) !important;
+  color: #fbbf24 !important;
+}
+.el-tag--danger {
+  background: rgba(244,63,94,0.12) !important;
+  color: #fb7185 !important;
+}
+.el-tag--primary {
+  background: rgba(59,130,246,0.12) !important;
+  color: #60a5fa !important;
+}
+
+/* Dropdown */
+.el-dropdown-menu {
+  background: var(--surface-solid) !important;
+  border: 1px solid var(--border) !important;
+}
+.el-dropdown-menu__item {
+  color: var(--text-secondary) !important;
+}
+.el-dropdown-menu__item:hover {
+  background: rgba(59,130,246,0.08) !important;
+  color: #60a5fa !important;
+}
+.el-dropdown-menu__item.is-divided {
+  border-top-color: var(--border) !important;
+}
+.el-popper.is-light {
+  background: var(--surface-solid) !important;
+  border: 1px solid var(--border) !important;
+}
+.el-popper.is-light .el-popper__arrow::before {
+  background: var(--surface-solid) !important;
+  border-color: var(--border) !important;
+}
+
+/* Input number */
+.el-input-number .el-input-number__decrease,
+.el-input-number .el-input-number__increase {
+  background: rgba(30,41,59,0.8) !important;
+  border-color: var(--border) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Divider */
+.el-divider {
+  border-color: var(--border) !important;
+}
+
+/* Badge */
+.el-badge__content {
+  background: var(--accent) !important;
+  border: none !important;
+}
+
+/* Switch */
+.el-switch.is-checked .el-switch__core {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+/* Page header */
+.el-page-header__back .el-icon {
+  color: var(--text-secondary) !important;
+}
+.el-page-header__title {
+  color: var(--text-secondary) !important;
+}
+
+/* Message box */
+.el-message-box {
+  background: var(--surface-solid) !important;
+  border: 1px solid var(--border) !important;
+}
+.el-message-box__title {
+  color: var(--text-primary) !important;
+}
+.el-message-box__message {
+  color: var(--text-secondary) !important;
+}
+
+/* Radio */
+.el-radio__label {
+  color: var(--text-secondary) !important;
+}
+.el-radio__input.is-checked + .el-radio__label {
+  color: #60a5fa !important;
+}
+
+/* Descriptions */
+.el-descriptions__label,
+.el-descriptions__content {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+}
+.el-descriptions__content {
+  color: var(--text-primary) !important;
+}
+
+/* Loading */
+.el-loading-mask {
+  background: rgba(12,18,34,0.7) !important;
+}
+
+/* Avatar */
+.el-avatar {
+  border: 2px solid rgba(59,130,246,0.3);
+}
